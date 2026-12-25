@@ -1,0 +1,223 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<body>
+    <section class="Menu">
+
+    <div class="menu-header">
+        <span>EXPLORE OUR MENU</span>
+        <h2>Find Your Perfect Blend</h2>
+        <p>Every flavour has its own little magic.</p>
+    </div>
+    <div class="menu-filters">
+
+        <button class="filter-btn active" data-filter="all">
+            All
+        </button>
+
+        <button class="filter-btn" data-filter="Classic">
+            Classic
+        </button>
+
+        <button class="filter-btn" data-filter="Chocolate">
+            Chocolate
+        </button>
+        <button class="filter-btn" data-filter="Special">
+            Special
+        </button>
+        <button class="filter-btn" data-filter="Dessert">
+            Dessert
+        </button>
+
+    </div>
+
+    <div class="menu-container">
+        <section class="card" data-category="Classic">
+            <img src="\assets\Chilled Kofeely Cold Coffee Delight.png" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Simple Cold Coffee</h4>
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+        </section>
+        <section class="card" data-category="Dessert">
+            <img src="\assets\WhatsApp Image 2026-12-07 at 11.56.58 AM.jpeg" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Tiramisu</h4>
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+        </section>
+        <section class="card" data-category="Classic">
+            <img src="\assets\KOFEELY Steaming Latte Cup.png" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Hot Coffee</h4>
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+        </section>
+        
+
+        <section class="card" data-category="Chocolate">
+            <img src="/assets/oreo.png" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Oreo Cold Coffee</h4>
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" data-category="Chocolate">
+            <img src="/assets/kitkat.png" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Kitkat Cold Coffee</h4>
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" data-category="Special">
+            <img src="/assets/biscoff.png" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Biscoff Cold Coffee</h4>
+                
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+        </section>
+        <section class="card" data-category="Special">
+            <img src="/assets/irish.png" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Irish Cold Coffee</h4>
+                
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+        </section>
+        <section class="card" data-category="Special">
+            <img src="/assets/caramel.png" class="card-img-top" alt="Oreo Cold Coffee">
+            <div class="card-body">
+                <h4 class="card-title">Caramel Cold Coffee</h4>
+                
+                <div class="card-buttons">
+                <a href="#" class="order-btn zomato-btn coming-soon-btn">Zomato <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#" class="order-btn onsite-btn visit-us-btn">On-Site</a>
+                </div>
+            </div>
+            
+        </section>
+        <div id="comingSoonToast" class="coming-soon-toast">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>Zomato ordering is coming soon!</span>
+</div>
+        <div id="visitUsToast" class="visit-us-toast">
+
+    <div class="visit-toast-content">
+        <i class="fa-solid fa-location-dot"></i>
+
+        <div>
+            <h3>Visit Us!</h3>
+            <p>We'd love to serve you at Kofeely Coffee.</p>
+        </div>
+    </div>
+
+    <a href="https://www.google.com/maps/place/Mars+Resorts/@28.9623337,77.6374187,17z/data=!3m1!4b1!4m9!3m8!1s0x390c675c5b03cdbb:0xd1a4de7f7e67c3d3!5m2!4m1!1i2!8m2!3d28.9623337!4d77.6399936!16s%2Fg%2F11tg1_gmdj?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="get-directions-btn">
+        <i class="fa-solid fa-diamond-turn-right"></i>
+        Get Directions
+    </a>
+
+</div>
+        
+
+        <!-- Add the remaining flavour cards using the same structure -->
+
+    </div>
+</section>
+<script>const filterButtons = document.querySelectorAll(".filter-btn");
+const menuCards = document.querySelectorAll(".menu-container .card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        // Activate clicked button
+        button.classList.add("active");
+
+        const selectedCategory = button.dataset.filter;
+
+        menuCards.forEach(card => {
+
+            const cardCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "all" ||
+                cardCategory === selectedCategory
+            ) {
+                card.classList.remove("hide");
+            } else {
+                card.classList.add("hide");
+            }
+
+        });
+
+    });
+
+});
+const zomatoButtons = document.querySelectorAll(".coming-soon-btn");
+const comingSoonToast = document.querySelector("#comingSoonToast");
+
+let toastTimer;
+
+zomatoButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        comingSoonToast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+            comingSoonToast.classList.remove("show");
+        }, 2500);
+
+    });
+});
+const visitButtons = document.querySelectorAll(".visit-us-btn");
+const visitUsToast = document.querySelector("#visitUsToast");
+
+let visitToastTimer;
+
+visitButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        visitUsToast.classList.add("show");
+
+        clearTimeout(visitToastTimer);
+
+        visitToastTimer = setTimeout(() => {
+            visitUsToast.classList.remove("show");
+        }, 5000);
+
+    });
+});
+</script>
+</body>

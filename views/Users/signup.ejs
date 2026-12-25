@@ -1,0 +1,69 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<body>
+    
+
+<section class="signup-section">
+    <div class="signup-card">
+
+        <div class="signup-header">
+            <span class="signup-tag">WELCOME TO KOFEELY</span>
+            <h1>Create Your Account</h1>
+            <p>Join us and make every coffee moment special.</p>
+        </div>
+
+        <form action="/kofeely/signup" method="post" class="needs-validation" novalidate>
+
+            <div class="mb-4">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" name="username"
+                       class="form-control" placeholder="Enter your username" required>
+                <div class="invalid-feedback">Username is required.</div>
+            </div>
+
+            <div class="mb-4">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" name="email"
+                       class="form-control" placeholder="Enter your email" required>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password"
+                       class="form-control" placeholder="Create a password" required>
+                <div class="invalid-feedback">Password is required.</div>
+            </div>
+
+            <button type="submit" class="signup-btn">
+                Create Account
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="signup-footer">
+            Already have an account?
+            <a href="/login">Login</a>
+        </div>
+
+    </div>
+    <script>
+        (() => {
+    'use strict';
+
+    const forms = document.querySelectorAll('.needs-validation');
+
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            form.classList.add('was-validated');
+        }, false);
+    });
+})();
+    </script>
+</section>
+</body>

@@ -1,0 +1,119 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<body>
+    <% layout("/layouts/boilerplate.ejs") %>
+
+<section class="hero">
+
+    <div class="text-hero">
+        <h1>A Little Sip of <em>Happiness.</em></h1>
+
+        <h5>Your Coffee. Your Moment. Your Kofeely.</h5>
+
+        <p>
+            Welcome to Kofeely, where every sip brings a little
+            happiness. From refreshing, creamy cold coffee to
+            deliciously indulgent tiramisu, we bring together
+            flavours that make your everyday moments special.
+        </p>
+
+        <a href="/kofeely/menu" class="hero-btn">
+            Explore Menu
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="img-hero">
+        <img src="/assets/ChatGPT Image.jpg" alt="Kofeely Coffee">
+    </div>
+    </section>
+    <section class="item-cards">
+        <h2 class="products-heading">Our Special Treats</h2>
+        <p class="products-subheading">
+            A refreshing sip and a little sweetness.
+        </p>
+        <div class="cards-container">
+        <section class="card" style="max-width: 320px">
+            <img src="\assets\Chilled Kofeely Cold Coffee Delight.png" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h4 class="card-title">Cold Coffee</h4>
+                <a href="/kofeely/menu" class="btn-solid theme-primary">Explore Menu<i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+        <section class="card" style="max-width: 320px">
+            <img src="\assets\WhatsApp Image 2026-12-07 at 11.56.58 AM.jpeg" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h4 class="card-title">Tiramisu</h4>
+                <a href="/kofeely/menu" class="btn-solid theme-primary">Explore Menu<i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+        <section class="card" style="max-width: 320px">
+            <img src="\assets\KOFEELY Steaming Latte Cup.png" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h4 class="card-title">Hot Coffee</h4>
+                <a href="/kofeely/menu" class="btn-solid theme-primary">Explore Menu<i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+        </div>
+    </section>
+    <section class="location-section" id="location">
+
+    <div class="location-info">
+
+        <span class="location-tag">COME VISIT US</span>
+
+        <h2>Find Your Way to <em>Kofeely.</em></h2>
+
+        <p>
+            Looking for your next coffee break?
+            Visit us and enjoy refreshing cold coffee
+            and delicious treats.
+        </p>
+
+        <div class="address">
+            <i class="fa-solid fa-location-dot"></i>
+
+            <div>
+                <h5>Our Location</h5>
+                <p>MARS Resort ke saamne, Subharti Road,
+                Meerut, Uttar Pradesh</p>
+            </div>
+        </div>
+        <div class="opening-hours">
+            <i class="fa-regular fa-clock"></i>
+            <div class="hours-info">
+                <h5>Opening Hours</h5>
+                <p>Every Day</p>
+                <span>4:00 PM – 10:00 PM</span>
+            </div>
+        </div>
+
+        <a href="https://www.google.com/maps/place/Mars+Resorts/@28.9623337,77.6374187,17z/data=!3m1!4b1!4m9!3m8!1s0x390c675c5b03cdbb:0xd1a4de7f7e67c3d3!5m2!4m1!1i2!8m2!3d28.9623337!4d77.6399936!16s%2Fg%2F11tg1_gmdj?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank"
+           class="location-btn">
+            Get Directions
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="map-container">
+        <div id="map"></div>
+    </div>
+
+</section>
+
+
+
+<script>
+    
+    const mapToken = <%- JSON.stringify(mapToken) %>;
+    const map = new mapboxgl.Map({
+        accessToken: mapToken,
+        container: 'map', // container ID
+        center: [ 77.63997213763926,28.962596513075265,], // starting position [lng, lat]. Note that lat must be set between -90 and 90
+        zoom: 9 // starting zoom
+    });
+</script>
+
+
+</body>

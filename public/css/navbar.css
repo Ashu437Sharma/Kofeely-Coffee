@@ -1,0 +1,66 @@
+.bg-1 {
+    background-color: white;
+}
+
+.navbar {
+    min-height: 85px;
+    padding: 8px 5%;
+}
+
+.navbar-brand img {
+    height: 43px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+.nav-link{
+    font-size: 1.15em;
+    opacity: 0.8;
+    color: 	#3B2118;
+}
+.active{
+    opacity: 1;
+}
+.nav-link {
+    color: #3B2118 !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #C18A55 !important;
+    transform: translateY(-2px);
+}
+.navbar {
+    border-bottom: 1px solid rgba(26, 13, 8, 0.12);
+}
+.auth-nav-item .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #3B2118;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-nav-item .nav-link:hover {
+    color: #C18A55;
+}
+
+.auth-nav-item i {
+    font-size: 17px;
+}
+
+.logout-btn {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    padding: 8px 0;
+}
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}

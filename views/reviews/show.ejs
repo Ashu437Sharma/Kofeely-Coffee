@@ -1,0 +1,259 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<section class="reviews-section">
+
+    <!-- HEADER -->
+
+    <div class="reviews-header">
+
+        <span class="reviews-tag">CUSTOMER EXPERIENCES</span>
+
+        <h1>What Our Customers Say</h1>
+
+        <p>
+            Every cup has a story. Share your Kofeely experience with us.
+        </p>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    <% if (success && success.length) { %>
+        <div class="alert alert-success">
+            <%= success[0] %>
+        </div>
+    <% } %>
+
+    <% if (error && error.length) { %>
+        <div class="alert alert-danger">
+            <%= error[0] %>
+        </div>
+    <% } %>
+
+
+    <!-- REVIEW FORM -->
+
+    <% if (currentUser) { %>
+
+        <div class="review-form-card">
+
+            <h3>Write a Review</h3>
+
+            <p>Tell us about your experience at Kofeely.</p>
+
+            <form action="/kofeely/reviews" method="POST">
+
+                <div class="mb-3">
+
+                    
+
+                    <div class="mb-4">
+
+    <label class="form-label">Your Rating</label>
+
+    <div class="star-rating">
+
+        <input type="radio" name="rating" id="star5" value="5" required>
+        <label for="star5" title="5 stars">
+            <i class="fa-solid fa-star"></i>
+        </label>
+
+        <input type="radio" name="rating" id="star4" value="4">
+        <label for="star4" title="4 stars">
+            <i class="fa-solid fa-star"></i>
+        </label>
+
+        <input type="radio" name="rating" id="star3" value="3">
+        <label for="star3" title="3 stars">
+            <i class="fa-solid fa-star"></i>
+        </label>
+
+        <input type="radio" name="rating" id="star2" value="2">
+        <label for="star2" title="2 stars">
+            <i class="fa-solid fa-star"></i>
+        </label>
+
+        <input type="radio" name="rating" id="star1" value="1">
+        <label for="star1" title="1 star">
+            <i class="fa-solid fa-star"></i>
+        </label>
+
+    </div>
+
+    <div class="rating-feedback">
+        <span id="rating-text">Tap a star to rate us</span>
+    </div>
+
+</div>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="text" class="form-label">
+                        Your Experience
+                    </label>
+
+                    <textarea
+                        name="text"
+                        id="text"
+                        class="form-control"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Tell us what you loved about Kofeely..."
+                        required
+                    ></textarea>
+
+                    <small class="text-muted">
+                        Maximum 500 characters.
+                    </small>
+
+                </div>
+
+
+                <button type="submit" class="review-submit-btn">
+                    Submit Review
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="login-review-notice">
+
+            <i class="fa-solid fa-user-lock"></i>
+
+            <p>
+                Want to share your experience?
+                <a href="/kofeely/login">Login</a>
+                to write a review.
+            </p>
+
+        </div>
+
+    <% } %>
+
+
+    <!-- PREVIOUS REVIEWS -->
+
+    <div class="previous-reviews">
+
+        <div class="previous-reviews-header">
+            <h2>Customer Reviews</h2>
+            <span><%= reviews.length %> Reviews</span>
+        </div>
+
+
+        <% if (reviews.length === 0) { %>
+
+            <div class="no-reviews">
+                <i class="fa-regular fa-comment-dots"></i>
+                <h4>No reviews yet</h4>
+                <p>Be the first to share your Kofeely experience!</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="reviews-grid">
+
+                <% reviews.forEach(review => { %>
+
+                    <div class="review-card">
+
+                        <div class="review-card-header">
+
+                            <div class="review-user-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="review-user-info">
+
+                                <h5>
+                                    <%= review.author.username %>
+                                </h5>
+
+                                <span>
+                                    <%= review.createdAt.toLocaleDateString("en-IN") %>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="review-rating">
+
+                            <% for(let i = 1; i <= 5; i++) { %>
+
+                                <% if(i <= review.rating) { %>
+
+                                    <i class="fa-solid fa-star"></i>
+
+                                <% } else { %>
+
+                                    <i class="fa-regular fa-star"></i>
+
+                                <% } %>
+
+                            <% } %>
+
+                        </div>
+
+
+                        <p class="review-message">
+                            <%= review.text %>
+
+                        </p>
+                        <% if (currentUser && review.author._id.equals(currentUser._id)) { %>
+    <form action="/kofeely/reviews/<%= review._id %>?_method=DELETE"
+          method="POST"
+          class="delete-review-form">
+
+        <button type="submit" class="delete-review-btn">
+            <i class="fa-solid fa-trash"></i>
+            Delete Review
+        </button>
+    </form>
+<% } %>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</section>
+<script>
+    const ratingInputs = document.querySelectorAll(
+    '.star-rating input'
+);
+
+const ratingText = document.querySelector('#rating-text');
+
+const ratingMessages = {
+    1: "Poor",
+    2: "Average",
+    3: "Good",
+    4: "Very Good",
+    5: "Excellent"
+};
+
+ratingInputs.forEach(input => {
+
+    input.addEventListener('change', () => {
+
+        ratingText.textContent = ratingMessages[input.value];
+
+    });
+
+});
+</script>

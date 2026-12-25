@@ -1,0 +1,433 @@
+/* MENU SECTION */
+
+.Menu {
+    width: 100%;
+    padding: 75px 6%;
+    background: white;/*f5ebdd */
+}
+
+/* MENU HEADING */
+
+.menu-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.menu-header span {
+    color: #C18A55;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.menu-header h2 {
+    color: #3B2118;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.menu-header p {
+    color: #805239;
+    font-size: 15px;
+}
+
+/* MENU GRID */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* PRODUCT CARD */
+
+.menu-container .card {
+    width: 100%;
+    max-width: 380px;
+    justify-self: center;
+    background: #FFF9F1;
+    border: 1px solid rgba(84, 47, 32, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(59, 33, 24, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-container .card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(59, 33, 24, 0.15);
+}
+
+/* PRODUCT IMAGE */
+
+.menu-container .card-img-top {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+/* CARD CONTENT */
+
+.menu-container .card-body {
+    padding: 22px;
+}
+
+.menu-container .card-title {
+    color: #3B2118;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.menu-container .card-text {
+    color: #805239;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* BUTTON */
+
+.menu-container .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 20px;
+
+    background: #542F20;
+    color: #FFF9F1;
+
+    border: 1px solid #542F20;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.3s ease;
+}
+
+.menu-container .btn-solid:hover {
+    background: #C18A55;
+    border-color: #C18A55;
+    color: #3B2118;
+}
+
+.menu-container .btn-solid i {
+    transition: transform 0.3s ease;
+}
+
+.menu-container .btn-solid:hover i {
+    transform: translateX(5px);
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+    .menu-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .Menu {
+        padding: 50px 5%;
+    }
+
+    .menu-header h2 {
+        font-size: 29px;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .menu-container .card {
+        max-width: 400px;
+    }
+
+    .menu-container .card-body {
+        padding: 20px;
+    }
+}
+.card-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.order-btn {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+/* Zomato */
+.zomato-btn {
+    background: #E23744;
+    color: #FFFFFF;
+    border: 1px solid #E23744;
+}
+
+.zomato-btn:hover {
+    background: #C62835;
+    border-color: #C62835;
+    color: #FFFFFF;
+}
+
+/* On-site */
+.onsite-btn {
+    background: #542F20;
+    color: #FFF9F1;
+    border: 1px solid #542F20;
+}
+
+.onsite-btn:hover {
+    background: #C18A55;
+    border-color: #C18A55;
+    color: #3B2118;
+}
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 auto 40px;
+}
+
+.filter-btn {
+    padding: 10px 24px;
+    border: 1px solid #D8C4AE;
+    border-radius: 25px;
+
+    background: #FFF9F1;
+    color: #542F20;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: #EAD9C3;
+    border-color: #805239;
+}
+
+.filter-btn.active {
+    background: #542F20;
+    color: #FFF9F1;
+    border-color: #542F20;
+}
+
+.menu-container .card.hide {
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .menu-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 17px;
+        font-size: 13px;
+    }
+}
+.coming-soon-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #3B2118;
+    color: #FFF9F1;
+    padding: 15px 25px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+
+.coming-soon-toast i {
+    color: #C18A55;
+    font-size: 18px;
+}
+
+.coming-soon-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+@media (max-width: 500px) {
+    .coming-soon-toast {
+        width: max-content;
+        max-width: 90%;
+        font-size: 13px;
+        padding: 13px 18px;
+    }
+}
+.visit-us-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+
+    transform: translate(-50%, 100px);
+
+    width: 340px;
+    max-width: 90%;
+
+    background: #FFF9F1;
+    color: #3B2118;
+
+    padding: 20px;
+    border-radius: 14px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.4s ease;
+    z-index: 9999;
+}
+
+.visit-us-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.visit-toast-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 17px;
+}
+
+.visit-toast-content > i {
+    font-size: 25px;
+    color: #C18A55;
+}
+
+.visit-toast-content h3 {
+    font-size: 19px;
+    margin: 0 0 5px;
+    font-family: 'Playfair Display', serif;
+}
+
+.visit-toast-content p {
+    font-size: 13px;
+    margin: 0;
+    color: #805239;
+}
+
+.get-directions-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 11px;
+
+    background: #3B2118;
+    color: #FFF9F1;
+
+    text-decoration: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.get-directions-btn:hover {
+    background: #C18A55;
+    color: #fff;
+}
+.visit-us-toast {
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+
+.visit-us-toast.show {
+    transform: translate3d(-50%, 0, 0);
+}
+
+.visit-us-toast:hover {
+    transform: translate3d(-50%, 0, 0);
+}
+.visit-us-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    z-index: 9999;
+
+    width: 340px;
+    max-width: 90%;
+    padding: 20px;
+
+    background: #FFF9F1;
+    color: #3B2118;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate3d(-50%, 20px, 0);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.visit-us-toast.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translate3d(-50%, 0, 0);
+}
+
+/* Prevent movement when hovering */
+.visit-us-toast:hover {
+    transform: translate3d(-50%, 0, 0);
+}
