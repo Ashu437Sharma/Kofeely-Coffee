@@ -370,3 +370,41 @@
     background: #b94a48;
     color: #fff;
 }
+/* DARK MODE - REVIEWS */
+
+@media (prefers-color-scheme: dark) {
+
+    .reviews-section {
+        background-color: var(--bg-primary);
+    }
+
+    .reviews-section h1,
+    .reviews-section h2 {
+        color: var(--text-primary);
+    }
+
+    .review-card,
+    .review-form {
+        background-color: var(--bg-card);
+        border-color: var(--border-color);
+    }
+
+    .review-card h3,
+    .review-card h4 {
+        color: var(--text-primary);
+    }
+
+    .review-message {
+        color: var(--text-secondary);
+    }
+
+    .form-control {
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        border-color: var(--border-color);
+    }
+
+    .form-control::placeholder {
+        color: var(--text-secondary);
+    }
+}

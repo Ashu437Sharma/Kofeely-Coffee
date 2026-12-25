@@ -145,3 +145,38 @@
         font-size: 27px;
     }
 }
+/* DARK MODE - SIGNUP */
+
+@media (prefers-color-scheme: dark) {
+
+    .signup-section {
+        background-color: var(--bg-primary);
+    }
+
+    .signup-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+    }
+
+    .signup-header h1 {
+        color: var(--text-primary);
+    }
+
+    .signup-header p {
+        color: var(--text-secondary);
+    }
+
+    .signup-card .form-label {
+        color: var(--text-primary);
+    }
+
+    .signup-card .form-control {
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        border-color: var(--border-color);
+    }
+
+    .signup-footer {
+        color: var(--text-secondary);
+    }
+}

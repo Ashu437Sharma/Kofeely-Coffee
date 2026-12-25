@@ -432,4 +432,166 @@
         gap: 25px;
     }
 }
+/* HERO RESPONSIVENESS */
 
+@media (max-width: 768px) {
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: auto;
+        overflow: hidden;
+    }
+
+    .text-hero {
+        width: 100%;
+        padding: 45px 7%;
+        box-sizing: border-box;
+        align-items: flex-start;
+    }
+
+    .text-hero h1 {
+        font-size: clamp(32px, 8vw, 42px);
+        line-height: 1.2;
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .text-hero h5 {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .text-hero p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .img-hero {
+        width: 100%;
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .img-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hero-btn {
+        margin-top: 10px;
+    }
+}
+
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 400px) {
+
+    .text-hero {
+        padding: 35px 6%;
+    }
+
+    .text-hero h1 {
+        font-size: 32px;
+    }
+
+    .text-hero h5 {
+        font-size: 15px;
+    }
+
+    .img-hero {
+        height: 280px;
+        min-height: 280px;
+    }
+}
+/* DARK MODE - HOMEPAGE */
+
+@media (prefers-color-scheme: dark) {
+
+    .hero {
+        background-color: var(--bg-primary);
+    }
+
+    .text-hero h1 {
+        color: var(--text-primary);
+    }
+
+    .text-hero h1 em {
+        color: var(--accent);
+    }
+
+    .text-hero p {
+        color: var(--text-secondary);
+    }
+
+    .item-cards {
+        background-color: var(--bg-secondary);
+    }
+
+    .item-cards .card {
+        background-color: var(--bg-card);
+        border-color: var(--border-color);
+    }
+
+    .item-cards .card-title {
+        color: var(--text-primary);
+    }
+
+    .item-cards .card-text {
+        color: var(--text-secondary);
+    }
+
+    .products-heading {
+        color: var(--text-primary);
+    }
+
+    .products-subheading {
+        color: var(--text-secondary);
+    }
+
+    .location-section {
+        background-color: var(--bg-secondary);
+    }
+
+    .location-info h2 {
+        color: var(--text-primary);
+    }
+
+    .location-info p {
+        color: var(--text-secondary);
+    }
+
+    .opening-hours {
+        background-color: var(--bg-card);
+        border-color: var(--accent);
+    }
+}
+/* DARK MODE - OPENING HOURS */
+
+@media (prefers-color-scheme: dark) {
+
+    .opening-hours {
+        background-color: #2B201A;
+        border-left-color: #D9A36F;
+    }
+
+    .opening-hours > i {
+        color: #D9A36F;
+    }
+
+    .hours-info h5 {
+        color: #FFF1DF !important;
+    }
+
+    .hours-info p {
+        color: #D6B99B !important;
+    }
+
+    .hours-info span {
+        color: #E8B982 !important;
+    }
+}

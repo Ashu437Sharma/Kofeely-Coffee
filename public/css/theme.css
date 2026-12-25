@@ -1,0 +1,53 @@
+/* LIGHT MODE */
+:root {
+    color-scheme: light;
+
+    --bg-primary: #FFF9F1;
+    --bg-secondary: #F5EBDD;
+    --bg-card: #FFFFFF;
+
+    --text-primary: #3B2118;
+    --text-secondary: #805239;
+
+    --accent: #C18A55;
+    --border-color: #EAD9C3;
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --bg-primary: #17110E;
+        --bg-secondary: #211813;
+        --bg-card: #2B201A;
+
+        --text-primary: #FFF1DF;
+        --text-secondary: #D6B99B;
+
+        --accent: #D9A36F;
+        --border-color: #49352A;
+    }
+}
+
+/* GLOBAL STYLING */
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+.card {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}

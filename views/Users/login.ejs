@@ -9,6 +9,12 @@
             <h1>Good to See You Again!</h1>
             <p>Login to continue your Kofeely experience.</p>
         </div>
+        <% if (error && error.length > 0) { %>
+            <div class="login-error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span><%= error[0] %></span>
+            </div>
+        <% } %>
 
         <form action="/kofeely/login" method="post" class="needs-validation" novalidate>
 

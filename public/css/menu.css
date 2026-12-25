@@ -431,3 +431,64 @@
 .visit-us-toast:hover {
     transform: translate3d(-50%, 0, 0);
 }
+/* DARK MODE - MENU */
+
+@media (prefers-color-scheme: dark) {
+
+    .Menu {
+        background-color: var(--bg-primary);
+    }
+
+    .menu-header h2 {
+        color: var(--text-primary);
+    }
+
+    .menu-header p {
+        color: var(--text-secondary);
+    }
+
+    .menu-container .card {
+        background-color: var(--bg-card);
+        border-color: var(--border-color);
+    }
+
+    .menu-container .card-title {
+        color: var(--text-primary);
+    }
+
+    .menu-container .card-text {
+        color: var(--text-secondary);
+    }
+
+    .filter-btn {
+        background-color: var(--bg-card);
+        color: var(--text-primary);
+        border-color: var(--border-color);
+    }
+
+    .filter-btn.active {
+        background-color: var(--accent);
+        color: #17110E;
+        border-color: var(--accent);
+    }
+
+    .coming-soon-toast {
+        background-color: var(--bg-card);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+    }
+
+    .visit-us-toast {
+        background-color: var(--bg-card);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+    }
+
+    .visit-toast-content h3 {
+        color: var(--text-primary);
+    }
+
+    .visit-toast-content p {
+        color: var(--text-secondary);
+    }
+}

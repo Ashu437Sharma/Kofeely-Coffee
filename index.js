@@ -25,8 +25,6 @@ app.use(methodOverride("_method"));
 mongoose.connect(dbUrl)
     .then(()=> console.log("connected"));
 
-
-
 app.use(cookieParser());
 const store = MongoStore.create({
     mongoUrl: dbUrl,
@@ -35,6 +33,7 @@ const store = MongoStore.create({
         touchAfter: 24*3600,
     }
 });
+
 app.use(session({
     store,
     secret:process.env.SECRET,
@@ -50,20 +49,13 @@ app.use(session({
 app.use(flash());
 app.use(passport.initialize());
 app.use(passport.session());
-app.use((req, res, next) => {
 
-    res.locals.success = req.flash("success");
-    res.locals.error = req.flash("error");
-
-    res.locals.currentUser = req.user;
-
-    next();
-
-});
 
 // Make logged-in user available in all EJS files
 app.use((req, res, next) => {
     res.locals.currentUser = req.user;
+    res.locals.success = req.flash("success");
+    res.locals.error= req.flash("error");
     next();
 });
 passport.use(new localStrategy(User.authenticate()));
@@ -109,15 +101,46 @@ app.post("/kofeely/signup", async (req, res) => {
 app.get("/kofeely/login",(req,res)=>{
     res.render("Users/login.ejs");
 })
-app.post("/kofeely/login",
-    passport.authenticate("local", {
-        failureRedirect: "/kofeely/login",
-        failureFlash: true
-    }),
-    (req, res) => {
-        res.redirect("/kofeely");
+app.post("/kofeely/login", async (req, res, next) => {
+    try {
+        const { username } = req.body;
+
+        // Check whether username exists
+        const existingUser = await User.findOne({ username });
+
+        if (!existingUser) {
+            req.flash("error", "User not found. Please create an account.");
+            return res.redirect("/kofeely/login");
+        }
+
+        // Authenticate using Passport
+        passport.authenticate("local", (err, user, info) => {
+
+            if (err) {
+                return next(err);
+            }
+
+            // Incorrect password
+            if (!user) {
+                req.flash("error", "Incorrect password. Please try again.");
+                return res.redirect("/kofeely/login");
+            }
+
+            // Login successful
+            req.logIn(user, (err) => {
+                if (err) {
+                    return next(err);
+                }
+
+                return res.redirect("/kofeely");
+            });
+
+        })(req, res, next);
+
+    } catch (err) {
+        next(err);
     }
-);
+});
 app.post("/kofeely/logout", (req, res, next) => {
 
     req.logout((err) => {

@@ -43,6 +43,7 @@
     transition: color 0.3s ease;
 }
 
+
 .auth-nav-item .nav-link:hover {
     color: #C18A55;
 }
@@ -63,4 +64,113 @@
     display: flex;
     align-items: center;
     width: 100%;
+}
+/* Mobile drawer navigation */
+.auth-nav-item {
+    margin-left: 0 !important;
+    width: 100%;
+}
+
+.auth-nav-item .nav-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+/* Desktop */
+@media (min-width: 769px) {
+    .auth-nav-item {
+        margin-left: auto !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .auth-nav-item {
+        margin-left: 0 !important;
+    }
+}
+/* DARK MODE - NAVBAR */
+
+@media (prefers-color-scheme: dark) {
+
+    .navbar {
+        background-color: var(--bg-primary);
+    }
+
+    dialog {
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+    }
+
+    dialog .nav-link {
+        color: var(--text-primary);
+    }
+
+    dialog .nav-link i {
+        color: var(--accent);
+    }
+
+    dialog .nav-link:hover {
+        background-color: var(--bg-card);
+        color: var(--accent);
+    }
+
+    dialog .auth-nav-item .nav-link {
+        color: var(--text-primary);
+    }
+}
+/* DARK MODE - NAVBAR TEXT AND ICONS */
+
+@media (prefers-color-scheme: dark) {
+
+    .navbar .nav-link {
+        color: #FFF1DF !important;
+    }
+
+    .navbar .nav-link i {
+        color: #D9A36F !important;
+    }
+
+    .navbar .nav-link:hover {
+        color: #D9A36F !important;
+    }
+
+    .navbar .nav-link:hover i {
+        color: #FFF1DF !important;
+    }
+
+    .navbar-brand {
+        color: #FFF1DF !important;
+    }
+}
+/* DESKTOP LOGIN ALIGNMENT */
+
+@media (min-width: 769px) {
+
+    .auth-nav-item {
+        width: auto !important;
+        margin-left: auto !important;
+        flex: 0 0 auto;
+    }
+
+    .auth-nav-item form {
+        width: auto;
+        margin: 0;
+    }
+
+    .auth-nav-item .nav-link {
+        width: auto !important;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 15px;
+        background: transparent;
+    }
+
+    .auth-nav-item .nav-link i {
+        margin: 0;
+    }
 }
